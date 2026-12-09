@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1116;
+  --color-graphite: #161b22;
+  --color-slate: #2a313c;
+  --color-slate-light: #3a4350;
+  --color-mist: #f4f5f2;
+  --color-paper: #ffffff;
+  --color-line: #e1e4e0;
+  --color-line-strong: #d5dad4;
+  --color-chip: #e9ebe7;
+  --color-signal: #2bd4a4;
+  --color-signal-deep: #0f7a62;
+  --color-amber: #f2b544;
+  --color-text: #11151b;
+  --color-text-muted: #5a6472;
+  --color-text-on-dark: #e8ecef;
+  --color-text-muted-dark: #aeb7c1;
+  --color-text-subtle-dark: #8892a0;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-mist);
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid #2bd4a4;
+  outline-offset: 3px;
+}
+
+@keyframes sk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk-rise {
+    animation: sk-rise 0.6s ease-out backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
