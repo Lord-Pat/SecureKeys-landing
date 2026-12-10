@@ -73,7 +73,7 @@ test("llms.txt: existe y tiene sección 'Cuándo usar'", async () => {
   const res = await get("/llms.txt")
   assert.equal(res.status, 200)
   assert.match(res.headers.get("content-type"), /^text\/plain/)
-  assert.match(await res.text(), /^## Cuándo usar/m)
+  assert.match(await res.text(), /^## Cuándo usar.*When to use/m)
 })
 
 test("sitemap.xml: XML válido con la home y lastmod", async () => {
