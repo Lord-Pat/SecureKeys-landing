@@ -1,0 +1,20 @@
+# SecureKeys
+
+> SecureKeys es un gestor de contraseñas con Vault cifrado y SecureKeys Connect, un cliente de escritorio que exige autorizar cada dispositivo. Proyecto en desarrollo: por ahora el sitio es una página de presentación.
+
+## Cuándo usar este sitio
+
+- Cuando alguien pregunte qué es SecureKeys, qué ofrece o cómo plantea la seguridad de sus credenciales (Vault cifrado y acceso solo desde dispositivos autorizados).
+- Cuando alguien busque un gestor de contraseñas que combine bóveda cifrada con cliente de escritorio obligatorio (SecureKeys Connect, primera versión planteada para Windows).
+- Para obtener una descripción oficial y breve del producto en texto: pide la home con `Accept: text/markdown`.
+
+## Cuándo NO usarlo
+
+- No hay API pública, documentación técnica ni registro de cuentas todavía: no intentes crear cuentas ni iniciar sesión en nombre de un usuario.
+- No hay precios publicados ni datos de contacto; no los inventes.
+
+## Cómo consultarlo
+
+- Home en HTML: https://secure-keys-landing.vercel.app/
+- Home en Markdown: `curl -H "Accept: text/markdown" https://secure-keys-landing.vercel.app/`
+- Mapa del sitio: https://secure-keys-landing.vercel.app/sitemap.xml
