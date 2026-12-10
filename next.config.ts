@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // JS y CSS ya vienen en gzip desde scripts/precompress.mjs (tras `next build`).
-        source: "/_next/static/chunks/:path*",
+        source: "/_next/static/:path*/:file(.+\\.(?:js|css))",
         headers: [{ key: "Content-Encoding", value: "gzip" }],
       },
       {
