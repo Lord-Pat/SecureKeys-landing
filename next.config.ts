@@ -7,13 +7,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // El favicon no está versionado en su ruta por defecto (/favicon.ico):
-        // 1 día en el navegador y revalidación en segundo plano durante 7 días.
+        // El favicon se sirve como /favicon.ico?favicon.<hash>.ico (la URL cambia si
+        // cambia el archivo), así que puede cachearse 1 año como el resto de estáticos.
         source: "/favicon.ico",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
