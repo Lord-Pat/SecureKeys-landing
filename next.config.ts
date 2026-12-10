@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
 
   // URL distinta por despliegue (?dpl=<sha>): evita que la CDN reutilice archivos
   // viejos (sin comprimir) bajo la misma URL que los JS/CSS precomprimidos.
-  deploymentId: process.env.VERCEL_GIT_COMMIT_SHA,
+  deploymentId: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12),
 
   async headers() {
     return [
