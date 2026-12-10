@@ -2,19 +2,19 @@
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react"
 
-import type { Figure, FigureOptions } from "./hairline-engine"
+import { laptop, vault, type Figure } from "./hairline-engine"
 
-type Mount = (el: HTMLElement, options?: FigureOptions) => Figure
+const figures = { laptop, vault }
 
 // Monta una figura isométrica de Hairline (MIT, Lucas Marques) en un div.
 export function IsoFigure({
-  mount,
+  figure,
   label,
   intensity,
   className,
   style,
 }: {
-  mount: Mount
+  figure: keyof typeof figures
   label: string
   intensity?: number
   className?: string
@@ -24,7 +24,7 @@ export function IsoFigure({
   const fig = useRef<Figure | null>(null)
 
   useLayoutEffect(() => {
-    fig.current = mount(el.current!, { theme: "dark", label, intensity })
+    fig.current = figures[figure](el.current!, { theme: "dark", label, intensity })
     return () => {
       fig.current?.destroy()
       fig.current = null

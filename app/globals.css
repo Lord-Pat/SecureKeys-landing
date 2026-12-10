@@ -65,3 +65,199 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* ───────── Hero v3 · plano técnico ───────── */
+.hero {
+  --mx: 70%;
+  --my: 40%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid,
+.hero-grid-spot,
+.hero-glow,
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-grid,
+.hero-grid-spot {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-grid {
+  --line: #1a2028;
+  opacity: 0.55;
+}
+.hero-grid-spot {
+  --line: #2a3a3a;
+  -webkit-mask-image: radial-gradient(360px circle at var(--mx) var(--my), #000, transparent 70%);
+  mask-image: radial-gradient(360px circle at var(--mx) var(--my), #000, transparent 70%);
+}
+.hero-glow {
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgb(43 212 164 / 0.07), transparent 70%);
+}
+.hero-grain {
+  background: url("/grain.png") repeat;
+  background-size: 128px 128px;
+  opacity: 0.04;
+}
+
+/* Inclinación de la escena */
+.hero-tilt {
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.4s ease-out;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hero-tilt {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+/* Modelos isométricos: paleta Hairline y colores por fase */
+.iso {
+  --hairline-plate: #0e1116;
+  --hairline-hi: #ffffff;
+  --hairline-edge: #a1a1aa;
+  --hairline-mid: #52525b;
+  --hairline-lo: #27272a;
+}
+.hero[data-stage="1"] .iso-laptop {
+  /* todo el portátil en ámbar: tapa, teclado, base y siluetas */
+  --hairline-hi: #f2b544;
+  --hairline-edge: #f2b544;
+  --hairline-mid: #b8862c;
+  --hairline-lo: #6b4f1a;
+}
+.hero[data-stage="2"] .iso-vault {
+  --hairline-hi: #2bd4a4;
+  --hairline-edge: #2bd4a4;
+}
+
+/* Cable */
+.cable-fill {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.hero[data-stage="1"] .cable-fill {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s ease-in-out;
+}
+.hero[data-stage="2"] .cable-fill {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.pulse {
+  stroke-dasharray: 0.05 0.95;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.hero[data-stage="2"] .pulse {
+  opacity: 1;
+  animation: sk-pulse 2.2s linear infinite;
+}
+@keyframes sk-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-stage="1"] .cable-fill {
+    transition: none;
+  }
+  .hero[data-stage="2"] .pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Tarjetas de cristal */
+.glass {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 16px 40px rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgb(22 27 34 / 0.92);
+  }
+}
+@media (max-width: 480px) {
+  .glass {
+    padding: 8px 10px;
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 9999px;
+  background: #2bd4a4;
+}
+.hero[data-stage="0"] .dot-connect {
+  background: #8892a0;
+}
+.hero[data-stage="1"] .dot-connect {
+  background: #f2b544;
+}
+.sub-s0,
+.sub-s1,
+.sub-s2 {
+  display: none;
+}
+.hero[data-stage="0"] .sub-s0,
+.hero[data-stage="1"] .sub-s1,
+.hero[data-stage="2"] .sub-s2 {
+  display: inline;
+}
+
+/* Haz de luz en «Crear cuenta» */
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.beam {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 12px;
+  background: #1a2028;
+}
+.hero[data-stage="2"] .beam {
+  background: conic-gradient(from var(--beam), #1a2028 0 62%, #2bd4a4 80%, #e8fff7 86%, #1a2028 96%);
+  animation: sk-beam 3s linear infinite;
+}
+@keyframes sk-beam {
+  to {
+    --beam: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-stage="2"] .beam {
+    animation: none;
+    background: #2bd4a4;
+  }
+}
