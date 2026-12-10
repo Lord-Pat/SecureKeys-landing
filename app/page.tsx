@@ -3,9 +3,9 @@ import { SiteHeader } from "@/components/landing/SiteHeader"
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen flex-col bg-ink">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-ink">
       <SiteHeader />
-      <main id="contenido" className="flex flex-1 flex-col">
+      <main id="contenido" className="flex min-h-0 flex-1 flex-col">
         <Hero />
       </main>
     </div>

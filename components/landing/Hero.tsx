@@ -1,14 +1,13 @@
 import { ROUTES } from "@/lib/landing-content"
-import { AccessFlowDemo } from "./AccessFlowDemo"
+import { HeroScene } from "./HeroScene"
 import { Container } from "./ui/Container"
-import { Eyebrow } from "./ui/Eyebrow"
 
 export function Hero() {
   return (
     <section id="inicio" aria-labelledby="hero-title" className="flex flex-1 items-center bg-ink text-text-on-dark">
-      <Container className="grid items-center gap-14 py-10 md:py-12 lg:grid-cols-2">
+      <Container className="grid items-center gap-14 py-6 lg:grid-cols-2">
         <div>
-          <Eyebrow dark>Gestión de credenciales y acceso privado</Eyebrow>
+          <p className="text-base font-medium text-signal">Gestor de contraseñas con acceso privado</p>
           <h1
             id="hero-title"
             className="mt-4 font-display text-[38px] font-bold leading-[1.04] tracking-[-0.03em] text-white md:text-[54px]"
@@ -20,8 +19,8 @@ export function Hero() {
             Tu control.
           </h1>
           <p className="mt-6 max-w-xl text-[18px] leading-[1.6] text-text-muted-dark">
-            SecureKeys protege y organiza tus contraseñas en una bóveda cifrada a la que solo se llega
-            mediante una conexión privada, desde equipos que tú has autorizado con SecureKeys Connect.
+            Guarda tus contraseñas en una bóveda cifrada y decide desde qué equipos se puede llegar a ella.
+            SecureKeys Connect abre el camino solo a los que tú autorices.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -37,11 +36,10 @@ export function Hero() {
               Descubre cómo funciona
             </a>
           </div>
-          <p className="mt-6 text-sm text-text-subtle-dark">
-            Proyecto en desarrollo · Primera versión de Connect planteada para Windows
-          </p>
         </div>
-        <AccessFlowDemo />
+        <div className="hidden lg:block">
+          <HeroScene />
+        </div>
       </Container>
     </section>
   )

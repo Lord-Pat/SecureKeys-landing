@@ -1,5 +1,5 @@
 import { nav, ROUTES } from "@/lib/landing-content"
-import { LockIcon } from "./ui/Icons"
+import { LogoPadlock } from "./ui/LogoPadlock"
 
 const btn =
   "rounded-[10px] bg-signal px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
@@ -8,8 +8,8 @@ export function SiteHeader() {
   return (
     <header className="bg-ink">
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 py-4 md:px-8">
-        <a href="#inicio" className="flex items-center gap-2 font-display text-xl font-bold text-white">
-          <LockIcon className="size-6 text-signal" />
+        <a href="#inicio" aria-label="SecureKeys, inicio" className="group flex items-center gap-2 font-display text-xl font-bold text-white">
+          <LogoPadlock width={56} />
           SecureKeys
         </a>
 
