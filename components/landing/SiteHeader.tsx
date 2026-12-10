@@ -7,10 +7,9 @@ const btn =
 export function SiteHeader() {
   return (
     <header className="bg-ink">
-      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 py-4 md:px-8">
-        <a href="#inicio" aria-label="SecureKeys, inicio" className="group flex items-center gap-2 font-display text-xl font-bold text-white">
-          <LogoPadlock width={56} />
-          SecureKeys
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 py-3 md:px-8">
+        <a href="#inicio" aria-label="SecureKeys, inicio" className="-my-3 -ml-8 flex -translate-y-2 items-center">
+          <LogoPadlock width={100} />
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 text-sm text-[#C5CCD3] lg:flex">

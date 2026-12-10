@@ -2,43 +2,34 @@
 
 import { useEffect } from "react"
 
-const STATUS = [
-  "Equipo listo para conectar",
-  "Verificando que este equipo está autorizado…",
-  "Conectado. Ahora inicias sesión y desbloqueas tu Vault.",
-]
-
 // Efectos del hero con el mínimo JS: escribe variables CSS y data-stage
 // directamente en el DOM (sin setState, sin re-renderizar).
 export function HeroEffects() {
   useEffect(() => {
     const root = document.getElementById("inicio")
     if (!root) return
-    const status = root.querySelector<HTMLElement>("[data-hero-status]")
-    const replay = root.querySelector<HTMLElement>("[data-hero-replay]")
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const fine = window.matchMedia("(pointer: fine)").matches
 
-    let timers: number[] = []
-    const setStage = (n: 0 | 1 | 2) => {
-      root.dataset.stage = String(n)
-      if (status) status.textContent = STATUS[n]
+    // Sincroniza el paquete (SMIL) con los colores del portátil y la vault (CSS):
+    // ambos arrancan en el mismo instante, aunque la hidratación llegue tarde.
+    if (!reduce) {
+      root.querySelector<SVGSVGElement>("svg[data-scene]")?.setCurrentTime(0)
+      root.getAnimations({ subtree: true }).forEach((a) => {
+        if (a instanceof CSSAnimation) a.currentTime = 0
+      })
     }
-    const run = () => {
-      timers.forEach(clearTimeout)
-      if (reduce) {
-        setStage(2) // estado final directo, sin animación
-        timers = []
-        return
-      }
-      setStage(0)
-      timers = [
-        window.setTimeout(() => setStage(1), 400),
-        window.setTimeout(() => setStage(2), 2000),
-      ]
+
+    // Fase 1 (200 ms): se dibuja el canal. Fase 2 (4,2 s): tras la primera entrega.
+    const timers: number[] = []
+    if (reduce) {
+      root.dataset.stage = "2"
+    } else {
+      timers.push(
+        window.setTimeout(() => (root.dataset.stage = "1"), 200),
+        window.setTimeout(() => (root.dataset.stage = "2"), 4200),
+      )
     }
-    run()
-    replay?.addEventListener("click", run)
 
     // Foco del cursor + inclinación: solo con puntero fino y sin movimiento reducido
     let raf = 0
@@ -49,12 +40,10 @@ export function HeroEffects() {
       const r = root.getBoundingClientRect()
       const x = last.clientX - r.left
       const y = last.clientY - r.top
-      const px = x / r.width
-      const py = y / r.height
       root.style.setProperty("--mx", `${x}px`)
       root.style.setProperty("--my", `${y}px`)
-      root.style.setProperty("--ry", `${((px - 0.5) * 8).toFixed(2)}deg`)
-      root.style.setProperty("--rx", `${((0.5 - py) * 6).toFixed(2)}deg`)
+      root.style.setProperty("--ry", `${((x / r.width - 0.5) * 8).toFixed(2)}deg`)
+      root.style.setProperty("--rx", `${((0.5 - y / r.height) * 6).toFixed(2)}deg`)
     }
     const onMove = (e: PointerEvent) => {
       last = e
@@ -72,7 +61,6 @@ export function HeroEffects() {
 
     return () => {
       timers.forEach(clearTimeout)
-      replay?.removeEventListener("click", run)
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
       if (raf) cancelAnimationFrame(raf)
