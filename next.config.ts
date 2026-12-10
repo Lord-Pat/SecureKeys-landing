@@ -7,11 +7,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // JS y CSS ya vienen en gzip desde scripts/precompress.mjs (tras `next build`).
-        source: "/_next/static/chunks/:path*",
-        headers: [{ key: "Content-Encoding", value: "gzip" }],
-      },
-      {
         // El favicon no está versionado en su ruta por defecto (/favicon.ico):
         // 1 día en el navegador y revalidación en segundo plano durante 7 días.
         source: "/favicon.ico",
